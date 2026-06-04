@@ -1,0 +1,21 @@
+# Configuración personal de VS Code
+.vscode/
+
+# Archivos temporales
+*.log
+*.tmp
+*.bak
+
+# Caché
+.cache/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Variables de entorno futuras
+.env
+
+# Dependencias futuras
+/vendor/
+/node_modules/
