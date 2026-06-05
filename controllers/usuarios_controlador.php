@@ -21,14 +21,19 @@ class UsuariosControlador {
      * Validar login
      */
     public function validarLogin($email, $contraseña) {
-        if (empty($email) || empty($contraseña)) {
+        // Validar formato de entrada
+        if (empty($email) || empty($contraseña) || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
             return ['exito' => false, 'mensaje' => 'Email y contraseña requeridos'];
+        }
+        
+        if (strlen($contraseña) < 6 || strlen($contraseña) > 128) {
+            return ['exito' => false, 'mensaje' => 'Contraseña inválida'];
         }
         
         $usuario = $this->modelo->obtenerPorEmail($email);
         
         if (!$usuario) {
-            return ['exito' => false, 'mensaje' => 'Usuario no encontrado'];
+            return ['exito' => false, 'mensaje' => 'Credenciales inválidas'];
         }
         
         if ($usuario['estado'] !== 'activo') {
@@ -36,7 +41,7 @@ class UsuariosControlador {
         }
         
         if (!password_verify($contraseña, $usuario['contraseña'])) {
-            return ['exito' => false, 'mensaje' => 'Contraseña incorrecta'];
+            return ['exito' => false, 'mensaje' => 'Credenciales inválidas'];
         }
         
         // Establecer sesión
@@ -46,13 +51,14 @@ class UsuariosControlador {
         $_SESSION['email'] = $usuario['email'];
         $_SESSION['rol'] = $usuario['rol'];
         $_SESSION['curso_division'] = $usuario['curso_division'];
+        $_SESSION['ultimo_acceso'] = date('Y-m-d H:i:s');
         
         // Registrar en historial
         $this->registrarHistorial(
             $usuario['id_usuario'],
             'login',
             'Usuario ha iniciado sesión',
-            $_SERVER['REMOTE_ADDR']
+            $_SERVER['REMOTE_ADDR'] ?? 'DESCONOCIDO'
         );
         
         return ['exito' => true, 'mensaje' => 'Login exitoso', 'usuario' => $usuario];
@@ -62,21 +68,43 @@ class UsuariosControlador {
      * Registrar nuevo usuario
      */
     public function registrarUsuario($datos) {
-        // Validaciones
-        if (empty($datos['nombre']) || empty($datos['email']) || empty($datos['contraseña'])) {
-            return ['exito' => false, 'mensaje' => 'Datos incompletos'];
+        // Validaciones de entrada
+        $nombre = trim($datos['nombre'] ?? '');
+        $apellido = trim($datos['apellido'] ?? '');
+        $email = filter_var($datos['email'] ?? '', FILTER_VALIDATE_EMAIL);
+        $contraseña = $datos['contraseña'] ?? '';
+        
+        if (empty($nombre) || empty($apellido) || !$email || empty($contraseña)) {
+            return ['exito' => false, 'mensaje' => 'Todos los campos son requeridos'];
+        }
+        
+        if (strlen($nombre) < 2 || strlen($nombre) > 50) {
+            return ['exito' => false, 'mensaje' => 'Nombre debe tener entre 2 y 50 caracteres'];
+        }
+        
+        if (strlen($contraseña) < 6 || strlen($contraseña) > 128) {
+            return ['exito' => false, 'mensaje' => 'Contraseña debe tener mínimo 6 caracteres'];
         }
         
         // Verificar si email existe
-        if ($this->modelo->obtenerPorEmail($datos['email'])) {
+        if ($this->modelo->obtenerPorEmail($email)) {
             return ['exito' => false, 'mensaje' => 'Email ya registrado'];
         }
         
-        // Encriptar contraseña
-        $datos['contraseña'] = password_hash($datos['contraseña'], PASSWORD_BCRYPT);
+        // Preparar datos
+        $datos_procesados = [
+            'nombre' => $nombre,
+            'apellido' => $apellido,
+            'email' => $email,
+            'contraseña' => password_hash($contraseña, PASSWORD_BCRYPT),
+            'rol' => in_array($datos['rol'] ?? '', ['alumno', 'profesor']) ? $datos['rol'] : 'alumno',
+            'curso_division' => $datos['rol'] === 'alumno' ? ($datos['curso_division'] ?? null) : null,
+            'estado' => 'activo',
+            'fecha_registro' => date('Y-m-d H:i:s')
+        ];
         
         // Crear usuario
-        $resultado = $this->modelo->crear($datos);
+        $resultado = $this->modelo->crear($datos_procesados);
         
         if ($resultado) {
             // Crear reputación inicial
@@ -87,7 +115,7 @@ class UsuariosControlador {
                 $resultado,
                 'registro',
                 'Nuevo usuario registrado',
-                $_SERVER['REMOTE_ADDR']
+                $_SERVER['REMOTE_ADDR'] ?? 'DESCONOCIDO'
             );
             
             return ['exito' => true, 'mensaje' => 'Usuario registrado correctamente', 'id' => $resultado];

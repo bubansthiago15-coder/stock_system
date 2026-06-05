@@ -20,9 +20,24 @@ class UsuariosModelo {
      * Crear nuevo usuario
      */
     public function crear($datos) {
-        $campos = implode(', ', array_keys($datos));
-        $placeholders = implode(', ', array_fill(0, count($datos), '?'));
-        $valores = array_values($datos);
+        // Whitelist de campos permitidos
+        $campos_permitidos = ['nombre', 'apellido', 'email', 'contraseña', 'rol', 'curso_division', 'estado', 'fecha_registro'];
+        $campos_filtrados = [];
+        $valores = [];
+        
+        foreach ($datos as $campo => $valor) {
+            if (in_array($campo, $campos_permitidos)) {
+                $campos_filtrados[] = $campo;
+                $valores[] = $valor;
+            }
+        }
+        
+        if (empty($campos_filtrados)) {
+            return false;
+        }
+        
+        $campos = implode(', ', $campos_filtrados);
+        $placeholders = implode(', ', array_fill(0, count($campos_filtrados), '?'));
         
         $sql = "INSERT INTO $this->tabla ($campos) VALUES ($placeholders)";
         $stmt = $this->pdo->prepare($sql);

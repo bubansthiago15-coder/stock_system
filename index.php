@@ -8,24 +8,32 @@
  */
 
 // Cargar configuración
-require_once __DIR__ . '/../config/conexion.php';
-
-// Definir zona horaria
-date_default_timezone_set('America/Argentina/Buenos_Aires');
+require_once __DIR__ . '/config/conexion.php';
 
 // Headers de seguridad
 header('X-Content-Type-Options: nosniff');
 header('X-Frame-Options: SAMEORIGIN');
 header('X-XSS-Protection: 1; mode=block');
+header('Strict-Transport-Security: max-age=31536000; includeSubDomains');
+header('Content-Security-Policy: default-src \'self\'; script-src \'self\' \'unsafe-inline\'; style-src \'self\' \'unsafe-inline\'');
+header('Referrer-Policy: strict-origin-when-cross-origin');
+
+// Clase User helper
+class User {
+    public static function isAuthenticated() {
+        return isset($_SESSION['id_usuario']);
+    }
+    
+    public static function getId() {
+        return $_SESSION['id_usuario'] ?? null;
+    }
+}
 
 // Obtener URI solicitada
 $request_uri = $_SERVER['REQUEST_URI'];
 $script_name = dirname($_SERVER['SCRIPT_NAME']);
 $uri = str_replace($script_name, '', $request_uri);
 $uri = strtok($uri, '?');
-
-// Enrutador simple
-$routes = parseRoutes($uri);
 
 try {
     // Rutas de autenticación
@@ -130,16 +138,7 @@ try {
     echo json_encode([
         'success' => false,
         'message' => 'Error del servidor',
-        'error' => APP_DEBUG === 'true' ? $e->getMessage() : null
+        'error' => APP_DEBUG === true ? $e->getMessage() : null
     ]);
 }
-
-/**
- * Función auxiliar para parsear rutas
- */
-function parseRoutes($uri) {
-    $parts = explode('/', trim($uri, '/'));
-    return array_filter($parts);
-}
-
 ?>

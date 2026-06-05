@@ -7,6 +7,9 @@
 require_once 'config/conexion.php';
 require_once 'includes/middleware.php';
 
+// Validar autenticación
+verificarAutenticacion();
+
 if (isset($_SESSION['id_usuario'])) {
     $id_usuario = $_SESSION['id_usuario'];
     
@@ -22,6 +25,6 @@ if (isset($_SESSION['id_usuario'])) {
 session_destroy();
 
 // Redirigir a login
-header('Location: login.php');
+header('Location: ' . APP_URL . '/login');
 exit;
 ?>

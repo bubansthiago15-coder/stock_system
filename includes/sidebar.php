@@ -15,8 +15,8 @@ $menu_items = [];
 $menu_items[] = [
     'titulo' => 'Principal',
     'items' => [
-        ['icono' => '📊', 'texto' => 'Dashboard', 'url' => 'dashboard.php'],
-        ['icono' => '📝', 'texto' => 'Mi Perfil', 'url' => 'perfil.php'],
+        ['icono' => '📊', 'texto' => 'Dashboard', 'url' => APP_URL . '/dashboard'],
+        ['icono' => '📝', 'texto' => 'Mi Perfil', 'url' => APP_URL . '/perfil'],
     ]
 ];
 
@@ -25,25 +25,25 @@ if (esAlumno()) {
     $menu_items[] = [
         'titulo' => 'Mis Préstamos',
         'items' => [
-            ['icono' => '📦', 'texto' => 'Solicitar Préstamo', 'url' => 'prestamos/solicitar.php'],
-            ['icono' => '📋', 'texto' => 'Mis Préstamos', 'url' => 'prestamos/mis_prestamos.php'],
-            ['icono' => '⏰', 'texto' => 'Reservas', 'url' => 'reservas/mis_reservas.php'],
+            ['icono' => '📦', 'texto' => 'Solicitar Préstamo', 'url' => APP_URL . '/prestamos/solicitar'],
+            ['icono' => '📋', 'texto' => 'Mis Préstamos', 'url' => APP_URL . '/prestamos/mis-prestamos'],
+            ['icono' => '⏰', 'texto' => 'Reservas', 'url' => APP_URL . '/reservas/mis-reservas'],
         ]
     ];
 
     $menu_items[] = [
         'titulo' => 'Proyectos',
         'items' => [
-            ['icono' => '🚀', 'texto' => 'Mis Proyectos', 'url' => 'proyectos/mis_proyectos.php'],
-            ['icono' => '➕', 'texto' => 'Crear Proyecto', 'url' => 'proyectos/crear.php'],
+            ['icono' => '🚀', 'texto' => 'Mis Proyectos', 'url' => APP_URL . '/proyectos/mis-proyectos'],
+            ['icono' => '➕', 'texto' => 'Crear Proyecto', 'url' => APP_URL . '/proyectos/crear'],
         ]
     ];
 
     $menu_items[] = [
         'titulo' => 'Herramientas',
         'items' => [
-            ['icono' => '🤖', 'texto' => 'Bot Técnico', 'url' => 'bot_tecnico.php'],
-            ['icono' => '🔍', 'texto' => 'Explorar Componentes', 'url' => 'componentes/explorar.php'],
+            ['icono' => '🤖', 'texto' => 'Bot Técnico', 'url' => APP_URL . '/bot-tecnico'],
+            ['icono' => '🔍', 'texto' => 'Explorar Componentes', 'url' => APP_URL . '/componentes/explorar'],
         ]
     ];
 }
@@ -53,25 +53,25 @@ if (esProfesor()) {
     $menu_items[] = [
         'titulo' => 'Gestión de Préstamos',
         'items' => [
-            ['icono' => '✅', 'texto' => 'Solicitudes Pendientes', 'url' => 'prestamos/solicitudes.php'],
-            ['icono' => '📋', 'texto' => 'Préstamos Activos', 'url' => 'prestamos/activos.php'],
-            ['icono' => '📦', 'texto' => 'Devoluciones', 'url' => 'prestamos/devoluciones.php'],
+            ['icono' => '✅', 'texto' => 'Solicitudes Pendientes', 'url' => APP_URL . '/prestamos/solicitudes'],
+            ['icono' => '📋', 'texto' => 'Préstamos Activos', 'url' => APP_URL . '/prestamos/activos'],
+            ['icono' => '📦', 'texto' => 'Devoluciones', 'url' => APP_URL . '/prestamos/devoluciones'],
         ]
     ];
 
     $menu_items[] = [
         'titulo' => 'Proyectos',
         'items' => [
-            ['icono' => '📚', 'texto' => 'Supervisar Proyectos', 'url' => 'proyectos/supervisar.php'],
-            ['icono' => '👥', 'texto' => 'Grupos de Alumnos', 'url' => 'grupos.php'],
+            ['icono' => '📚', 'texto' => 'Supervisar Proyectos', 'url' => APP_URL . '/proyectos/supervisar'],
+            ['icono' => '👥', 'texto' => 'Grupos de Alumnos', 'url' => APP_URL . '/grupos'],
         ]
     ];
 
     $menu_items[] = [
         'titulo' => 'Inventario',
         'items' => [
-            ['icono' => '🔌', 'texto' => 'Mis Componentes', 'url' => 'componentes/mis_componentes.php'],
-            ['icono' => '🔧', 'texto' => 'Mis Herramientas', 'url' => 'herramientas/mis_herramientas.php'],
+            ['icono' => '🔌', 'texto' => 'Mis Componentes', 'url' => APP_URL . '/componentes/mis-componentes'],
+            ['icono' => '🔧', 'texto' => 'Mis Herramientas', 'url' => APP_URL . '/herramientas/mis-herramientas'],
         ]
     ];
 }
@@ -81,34 +81,34 @@ if (esAdmin()) {
     $menu_items[] = [
         'titulo' => 'Administración',
         'items' => [
-            ['icono' => '👥', 'texto' => 'Usuarios', 'url' => 'admin/usuarios.php'],
-            ['icono' => '📚', 'texto' => 'Alumnos', 'url' => 'admin/alumnos.php'],
-            ['icono' => '👨‍🏫', 'texto' => 'Profesores', 'url' => 'admin/profesores.php'],
+            ['icono' => '👥', 'texto' => 'Usuarios', 'url' => APP_URL . '/admin/usuarios'],
+            ['icono' => '📚', 'texto' => 'Alumnos', 'url' => APP_URL . '/admin/alumnos'],
+            ['icono' => '👨‍🏫', 'texto' => 'Profesores', 'url' => APP_URL . '/admin/profesores'],
         ]
     ];
 
     $menu_items[] = [
         'titulo' => 'Inventario',
         'items' => [
-            ['icono' => '🔌', 'texto' => 'Componentes', 'url' => 'admin/componentes.php'],
-            ['icono' => '🔧', 'texto' => 'Herramientas', 'url' => 'admin/herramientas.php'],
+            ['icono' => '🔌', 'texto' => 'Componentes', 'url' => APP_URL . '/admin/componentes'],
+            ['icono' => '🔧', 'texto' => 'Herramientas', 'url' => APP_URL . '/admin/herramientas'],
         ]
     ];
 
     $menu_items[] = [
         'titulo' => 'Sistemas',
         'items' => [
-            ['icono' => '📊', 'texto' => 'Estadísticas', 'url' => 'estadisticas.php'],
-            ['icono' => '🚨', 'texto' => 'Alertas', 'url' => 'alertas.php'],
-            ['icono' => '📋', 'texto' => 'Historial', 'url' => 'historial.php'],
+            ['icono' => '📊', 'texto' => 'Estadísticas', 'url' => APP_URL . '/estadisticas'],
+            ['icono' => '🚨', 'texto' => 'Alertas', 'url' => APP_URL . '/alertas'],
+            ['icono' => '📋', 'texto' => 'Historial', 'url' => APP_URL . '/historial'],
         ]
     ];
 
     $menu_items[] = [
         'titulo' => 'Configuración',
         'items' => [
-            ['icono' => '⚙️', 'texto' => 'Sistema', 'url' => 'admin/configuracion.php'],
-            ['icono' => '🔐', 'texto' => 'Seguridad', 'url' => 'admin/seguridad.php'],
+            ['icono' => '⚙️', 'texto' => 'Sistema', 'url' => APP_URL . '/admin/configuracion'],
+            ['icono' => '🔐', 'texto' => 'Seguridad', 'url' => APP_URL . '/admin/seguridad'],
         ]
     ];
 }
@@ -131,7 +131,7 @@ if (esAdmin()) {
                     <?php foreach ($seccion['items'] as $item): ?>
                         <li>
                             <a href="<?php echo htmlspecialchars($item['url']); ?>" 
-                               class="item-menu <?php echo (basename($_SERVER['PHP_SELF']) === basename($item['url'])) ? 'activo' : ''; ?>">
+                               class="item-menu <?php echo (strpos($_SERVER['REQUEST_URI'], rtrim($item['url'], '/')) !== false) ? 'activo' : ''; ?>">
                                 <span class="icono-item"><?php echo $item['icono']; ?></span>
                                 <span class="texto-item"><?php echo htmlspecialchars($item['texto']); ?></span>
                             </a>
@@ -144,10 +144,12 @@ if (esAdmin()) {
 
     <div class="sidebar-footer">
         <div class="info-usuario-sidebar">
-            <img src="https://via.placeholder.com/40" alt="Usuario" class="avatar-sidebar">
+            <div class="avatar-sidebar">
+                <span class="avatar-inicial-sidebar"><?php echo strtoupper(substr($usuario['nombre'], 0, 1)); ?></span>
+            </div>
             <div>
                 <p class="nombre-sidebar"><?php echo htmlspecialchars($usuario['nombre']); ?></p>
-                <p class="rol-sidebar"><?php echo ucfirst($usuario['rol']); ?></p>
+                <p class="rol-sidebar"><?php echo ucfirst($usuario['rol'] ?? 'Usuario'); ?></p>
             </div>
         </div>
     </div>
@@ -273,6 +275,22 @@ if (esAdmin()) {
         height: 40px;
         border-radius: 50%;
         object-fit: cover;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: 700;
+        font-size: 12px;
+        flex-shrink: 0;
+    }
+
+    .avatar-inicial-sidebar {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
     }
 
     .nombre-sidebar {

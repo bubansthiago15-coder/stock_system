@@ -16,7 +16,13 @@ define('DB_NAME', 'stock_system');
 define('APP_NAME', 'STOCK SYSTEM');
 define('APP_VERSION', '1.0.0');
 define('APP_URL', 'http://localhost/stock-system');
+define('APP_PATH', dirname(__DIR__));
+define('PUBLIC_PATH', dirname(__DIR__));
+define('VIEWS_PATH', dirname(__DIR__) . '/views');
+define('CONTROLLERS_PATH', dirname(__DIR__) . '/controllers');
+define('MODELS_PATH', dirname(__DIR__) . '/models');
 define('TIMEZONE', 'America/Argentina/Buenos_Aires');
+define('APP_DEBUG', false);
 
 // Configuración de sesión
 define('SESSION_NAME', 'stock_system_session');
@@ -25,6 +31,8 @@ define('SESSION_TIMEOUT', 3600); // 1 hora en segundos
 // Configuración de seguridad
 define('ENCRYPT_ALGORITHM', 'sha256');
 define('TOKEN_LENGTH', 32);
+define('CSRF_TOKEN_NAME', 'csrf_token');
+define('CSRF_TOKEN_LENGTH', 32);
 
 // Directorio de subidas
 define('UPLOAD_DIR', dirname(__DIR__) . '/uploads/');

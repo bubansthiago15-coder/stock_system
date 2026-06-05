@@ -11,41 +11,69 @@ require_once 'controllers/usuarios_controlador.php';
 
 // Si ya está autenticado, redirigir al dashboard
 if (isset($_SESSION['id_usuario'])) {
-    header('Location: dashboard.php');
+    header('Location: ' . APP_URL . '/dashboard');
     exit;
+}
+
+// Generar token CSRF si no existe
+if (empty($_SESSION[CSRF_TOKEN_NAME])) {
+    $_SESSION[CSRF_TOKEN_NAME] = bin2hex(random_bytes(CSRF_TOKEN_LENGTH / 2));
 }
 
 $error = '';
 $exito = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $accion = $_POST['accion'] ?? '';
-    
-    if ($accion === 'login') {
-        $controlador = new UsuariosControlador();
-        $resultado = $controlador->validarLogin($_POST['email'], $_POST['contraseña']);
+    // Validar token CSRF
+    $token = $_POST['csrf_token'] ?? '';
+    if (empty($token) || !hash_equals($_SESSION[CSRF_TOKEN_NAME], $token)) {
+        $error = 'Token de seguridad inválido. Intenta de nuevo.';
+    } else {
+        $accion = $_POST['accion'] ?? '';
         
-        if ($resultado['exito']) {
-            header('Location: dashboard.php');
-            exit;
-        } else {
-            $error = $resultado['mensaje'];
-        }
-    } elseif ($accion === 'registro') {
-        $controlador = new UsuariosControlador();
-        $resultado = $controlador->registrarUsuario([
-            'nombre' => $_POST['nombre'],
-            'apellido' => $_POST['apellido'],
-            'email' => $_POST['email'],
-            'contraseña' => $_POST['contraseña'],
-            'rol' => $_POST['rol'] ?? 'alumno',
-            'curso_division' => $_POST['curso_division'] ?? null
-        ]);
-        
-        if ($resultado['exito']) {
-            $exito = 'Usuario registrado correctamente. Inicia sesión con tus credenciales.';
-        } else {
-            $error = $resultado['mensaje'];
+        if ($accion === 'login') {
+            $email = filter_var(trim($_POST['email'] ?? ''), FILTER_SANITIZE_EMAIL);
+            $contraseña = $_POST['contraseña'] ?? '';
+            
+            if (!$email || !$contraseña) {
+                $error = 'Email y contraseña son requeridos';
+            } else {
+                $controlador = new UsuariosControlador();
+                $resultado = $controlador->validarLogin($email, $contraseña);
+                
+                if ($resultado['exito']) {
+                    header('Location: ' . APP_URL . '/dashboard');
+                    exit;
+                } else {
+                    $error = $resultado['mensaje'];
+                }
+            }
+        } elseif ($accion === 'registro') {
+            $nombre = filter_var(trim($_POST['nombre'] ?? ''), FILTER_SANITIZE_STRING);
+            $apellido = filter_var(trim($_POST['apellido'] ?? ''), FILTER_SANITIZE_STRING);
+            $email = filter_var(trim($_POST['email'] ?? ''), FILTER_SANITIZE_EMAIL);
+            $contraseña = $_POST['contraseña'] ?? '';
+            
+            if (!$nombre || !$apellido || !$email || !$contraseña) {
+                $error = 'Todos los campos son requeridos';
+            } else {
+                $controlador = new UsuariosControlador();
+                $resultado = $controlador->registrarUsuario([
+                    'nombre' => $nombre,
+                    'apellido' => $apellido,
+                    'email' => $email,
+                    'contraseña' => $contraseña,
+                    'rol' => $_POST['rol'] ?? 'alumno',
+                    'curso_division' => $_POST['curso_division'] ?? null
+                ]);
+                
+                if ($resultado['exito']) {
+                    $exito = 'Usuario registrado correctamente. Inicia sesión con tus credenciales.';
+                    $_SESSION[CSRF_TOKEN_NAME] = bin2hex(random_bytes(CSRF_TOKEN_LENGTH / 2));
+                } else {
+                    $error = $resultado['mensaje'];
+                }
+            }
         }
     }
 }
@@ -303,15 +331,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <!-- FORMULARIO DE LOGIN -->
                 <form id="login" class="formulario-tab activo" method="POST">
                     <input type="hidden" name="accion" value="login">
+                    <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($_SESSION[CSRF_TOKEN_NAME]); ?>">
 
                     <div class="grupo-formulario">
                         <label for="email-login">📧 Email</label>
-                        <input type="email" id="email-login" name="email" required>
+                        <input type="email" id="email-login" name="email" required autocomplete="email">
                     </div>
 
                     <div class="grupo-formulario">
                         <label for="contraseña-login">🔐 Contraseña</label>
-                        <input type="password" id="contraseña-login" name="contraseña" required>
+                        <input type="password" id="contraseña-login" name="contraseña" required autocomplete="current-password">
                     </div>
 
                     <button type="submit" class="boton-login">Iniciar Sesión</button>
@@ -324,6 +353,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <!-- FORMULARIO DE REGISTRO -->
                 <form id="registro" class="formulario-tab" method="POST">
                     <input type="hidden" name="accion" value="registro">
+                    <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($_SESSION[CSRF_TOKEN_NAME]); ?>">
 
                     <div class="grupo-dos-columnas">
                         <div class="grupo-formulario">
@@ -339,7 +369,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                     <div class="grupo-formulario">
                         <label for="email-reg">📧 Email</label>
-                        <input type="email" id="email-reg" name="email" required>
+                        <input type="email" id="email-reg" name="email" required autocomplete="email">
                     </div>
 
                     <div class="grupo-formulario">
@@ -357,7 +387,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                     <div class="grupo-formulario">
                         <label for="contraseña-reg">🔐 Contraseña</label>
-                        <input type="password" id="contraseña-reg" name="contraseña" required>
+                        <input type="password" id="contraseña-reg" name="contraseña" required autocomplete="new-password">
                     </div>
 
                     <button type="submit" class="boton-login">Crear Cuenta</button>

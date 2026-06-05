@@ -41,7 +41,9 @@ $usuario = obtenerUsuarioActual();
 
             <div class="menu-usuario">
                 <button class="btn-usuario" onclick="toggleMenuUsuario()">
-                    <img src="https://via.placeholder.com/32" alt="Usuario" class="avatar">
+                    <div class="avatar-badge">
+                        <span class="avatar-inicial"><?php echo strtoupper(substr($usuario['nombre'], 0, 1)); ?></span>
+                    </div>
                     <span class="nombre-usuario"><?php echo htmlspecialchars($usuario['nombre']); ?></span>
                     <span class="icono-menu">▼</span>
                 </button>
@@ -49,7 +51,7 @@ $usuario = obtenerUsuarioActual();
                 <div class="dropdown-menu" id="menu-usuario-dropdown">
                     <div class="info-usuario">
                         <div class="usuario-avatar">
-                            <img src="https://via.placeholder.com/48" alt="Usuario">
+                            <span class="avatar-grande"><?php echo strtoupper(substr($usuario['nombre'], 0, 1) . substr($usuario['apellido'], 0, 1)); ?></span>
                         </div>
                         <div class="usuario-info">
                             <p class="usuario-nombre"><?php echo htmlspecialchars($usuario['nombre'] . ' ' . $usuario['apellido']); ?></p>
@@ -61,7 +63,7 @@ $usuario = obtenerUsuarioActual();
                                     'profesor' => '👨‍🏫 Profesor',
                                     'administrador' => '🔧 Administrador'
                                 ];
-                                echo $roles[$usuario['rol']];
+                                echo $roles[$usuario['rol']] ?? '👤 Usuario';
                                 ?>
                             </p>
                         </div>
@@ -69,24 +71,24 @@ $usuario = obtenerUsuarioActual();
 
                     <hr class="separador-menu">
 
-                    <a href="perfil.php" class="opcion-menu">
+                    <a href="<?php echo APP_URL; ?>/perfil" class="opcion-menu">
                         <span class="icono">👤</span>
                         <span class="texto">Mi Perfil</span>
                     </a>
 
-                    <a href="configuracion.php" class="opcion-menu">
+                    <a href="<?php echo APP_URL; ?>/configuracion" class="opcion-menu">
                         <span class="icono">⚙️</span>
                         <span class="texto">Configuración</span>
                     </a>
 
-                    <a href="historial.php" class="opcion-menu">
+                    <a href="<?php echo APP_URL; ?>/historial" class="opcion-menu">
                         <span class="icono">📋</span>
                         <span class="texto">Historial</span>
                     </a>
 
                     <hr class="separador-menu">
 
-                    <a href="logout.php" class="opcion-menu opcion-salida">
+                    <a href="<?php echo APP_URL; ?>/logout" class="opcion-menu opcion-salida">
                         <span class="icono">🚪</span>
                         <span class="texto">Cerrar Sesión</span>
                     </a>
@@ -240,6 +242,41 @@ $usuario = obtenerUsuarioActual();
         height: 32px;
         border-radius: 50%;
         object-fit: cover;
+    }
+
+    .avatar-badge {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: 700;
+        font-size: 14px;
+        flex-shrink: 0;
+    }
+
+    .avatar-inicial {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .avatar-grande {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: 700;
+        font-size: 16px;
     }
 
     .nombre-usuario {
@@ -436,7 +473,9 @@ $usuario = obtenerUsuarioActual();
     }
 
     function toggleMensajes() {
-        // Implementar lógica de mensajes
+        // TODO: Implementar lógica de mensajes
+        // Por ahora mostrar un message de no disponible
+        alert('Función de mensajes en desarrollo');
     }
 
     function buscarGlobal(event) {
